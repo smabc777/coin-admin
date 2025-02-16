@@ -243,6 +243,9 @@
         <el-tab-pane label="冻结配置" name="eighteen">
           <Freeze />
         </el-tab-pane>
+        <el-tab-pane label="充值通道配置" name="choose">
+          <Choose />
+        </el-tab-pane>
       </el-tabs>
     </SearchFormBox>
   </div>
@@ -261,6 +264,8 @@ import Vip from "./components/vip";
 import VipShow from "./components/vipshow";
 import Freeze from "./components/freeze"
 import News from "./components/news.vue"
+import Choose from "./components/choose.vue"
+
 
 import {
   getSettingConfig,
@@ -281,7 +286,8 @@ export default {
     Amount,
     Vip,
     VipShow,
-    Freeze
+    Freeze,
+    Choose
   },
   data() {
     var checkCredits = (rule, value, callback) => {
