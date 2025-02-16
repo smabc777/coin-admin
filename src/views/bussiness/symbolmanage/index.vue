@@ -279,6 +279,9 @@
         <el-form-item label="备注" prop="remark">
           <el-input v-model="form.remark" type="textarea" class="input-class" />
         </el-form-item>
+        <el-form-item label="图标" prop="logo">
+          <ImageUpload :limit="1" v-model="form.logo"></ImageUpload>
+        </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm">确 定</el-button>
