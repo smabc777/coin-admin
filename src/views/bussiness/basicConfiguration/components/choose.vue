@@ -29,7 +29,7 @@ export default {
     return {
       // 表单参数
       form: {
-        choose:1
+        choose:undefined
       },
       // 表单校验
       rules: {
@@ -41,14 +41,14 @@ export default {
   },
 
   mounted() {
-    getList()
+    this.getList()
   },
 
   methods: {
     getList(){
       getSettingConfig("SUPPORT_SETTING").then((res) => {
       if (res.code === 200) {
-        this.form = res.data;
+        this.form.choose = res.data.choose;
       }
     });
     },
