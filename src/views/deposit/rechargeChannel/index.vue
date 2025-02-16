@@ -16,8 +16,8 @@
         <el-table-column label="币种类型" align="center" prop="coin" />
         <el-table-column label="充值最低额" align="center" prop="rechargeMin" />
         <el-table-column label="充值最大额" align="center" prop="rechargeMax" />
-        <!-- <el-table-column label="充值地址" align="center" prop="coinAddress" width="200">
-        </el-table-column> -->
+        <el-table-column label="充值地址" align="center" prop="coinAddress" width="200">
+        </el-table-column>
         <el-table-column label="状态" align="center" prop="isShow">
           <template slot-scope="scope">
             <el-tag :type="scope.row.isShow ? 'success' : 'danger'">{{ scope.row.isShow ? '显示' : '隐藏' }}</el-tag>
@@ -58,9 +58,9 @@
         <el-form-item label="充值最低额" prop="rechargeMin">
           <el-input v-model="form.rechargeMin" />
         </el-form-item>
-        <!-- <el-form-item label="充值地址" prop="coinAddress">
+        <el-form-item label="充值地址" prop="coinAddress">
           <el-input v-model="form.coinAddress" />
-        </el-form-item> -->
+        </el-form-item>
         <el-form-item label="充值次数" prop="rechargeNum">
           <el-input v-model="form.rechargeNum" />
         </el-form-item>

@@ -333,6 +333,9 @@
             class="input-class"
           />
         </el-form-item>
+        <el-form-item label="图标" prop="logo">
+          <ImageUpload :limit="1" v-model="form.logo"></ImageUpload>
+        </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button
