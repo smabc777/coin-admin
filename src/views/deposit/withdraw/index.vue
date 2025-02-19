@@ -200,9 +200,7 @@
     <!-- 添加或修改用户提现对话框 -->
     <el-dialog :title="title" @close="close" :visible.sync="open" width="700px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="130px">
-        <el-form-item v-if="form.type != 'BANK'" label="地址" prop="toAdress">
-          <el-input v-model="form.toAdress" />
-        </el-form-item>
+
         <div v-if="form.type == 'BANK'">
           <!-- <el-form-item label="银行名称" prop="bankName">
           <el-input v-model="form.bankName" />
@@ -228,21 +226,23 @@
           </el-form-item>
 
         </div>
-
+        <el-form-item v-if="form.type != 'BANK'" label="地址" prop="toAdress">
+          <el-input :disabled="true" v-model="form.toAdress" />
+        </el-form-item>
         <el-form-item label="提现金额" prop="amount">
-          <el-input v-model="form.amount" />
+          <el-input :disabled="true" v-model="form.amount" />
         </el-form-item>
         <el-form-item label="单号" prop="serialId">
-          <el-input v-model="form.serialId" />
+          <el-input :disabled="true" v-model="form.serialId" />
         </el-form-item>
         <el-form-item label="手续费" prop="fee">
-          <el-input v-model="form.fee" />
+          <el-input :disabled="true" v-model="form.fee" />
         </el-form-item>
         <el-form-item label="实际金额" prop="realAmount">
-          <el-input v-model="form.realAmount" />
+          <el-input :disabled="true" v-model="form.realAmount" />
         </el-form-item>
         <el-form-item v-if="form.type != 'BANK'" label="收款地址" prop="toAdress">
-          <el-input v-model="form.toAdress" />
+          <el-input :disabled="true" v-model="form.toAdress" />
         </el-form-item>
         <el-form-item label="备注" prop="remark">
           <el-input v-model="form.remark" />
