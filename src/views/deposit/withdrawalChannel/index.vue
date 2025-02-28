@@ -167,7 +167,7 @@
         </el-form-item>
         <el-form-item label="固定手续费" prop="fee">
           <el-input
-            onkeyup="value=value.replace(/^\D*(\d*(?:\.\d{0,3})?).*$/g, '$1')"
+            onkeyup="value=value.replace(/^\D*(\d*(?:\.\d{0,5})?).*$/g, '$1')"
             v-model="form.fee"
             placeholder="请输入固定手续费(0.001)"
             class="input-class"
@@ -175,7 +175,7 @@
         </el-form-item>
         <el-form-item label="手续费率" prop="ratio">
           <el-input
-            onkeyup="value=value.replace(/^\D*(\d*(?:\.\d{0,3})?).*$/g, '$1')"
+            onkeyup="value=value.replace(/^\D*(\d*(?:\.\d{0,5})?).*$/g, '$1')"
             v-model="form.ratio"
             placeholder="请输入手续费率(0.001)"
             class="input-class"
