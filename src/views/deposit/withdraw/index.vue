@@ -226,8 +226,8 @@
           </el-form-item>
 
         </div>
-        <el-form-item v-if="form.type != 'BANK'" label="地址" prop="toAdress">
-          <el-input :disabled="true" v-model="form.toAdress" />
+        <el-form-item v-if="form.type != 'BANK'" label="收款地址" prop="toAdress">
+          <el-input  v-model="form.toAdress" />
         </el-form-item>
         <el-form-item label="提现金额" prop="amount">
           <el-input :disabled="true" v-model="form.amount" />
@@ -241,9 +241,7 @@
         <el-form-item label="实际金额" prop="realAmount">
           <el-input :disabled="true" v-model="form.realAmount" />
         </el-form-item>
-        <el-form-item v-if="form.type != 'BANK'" label="收款地址" prop="toAdress">
-          <el-input :disabled="true" v-model="form.toAdress" />
-        </el-form-item>
+
         <el-form-item label="备注" prop="remark">
           <el-input v-model="form.remark" />
         </el-form-item>
