@@ -1,30 +1,15 @@
 <template>
   <div class="app-container">
     <SearchFormBox>
-      <el-form
-        :model="queryParams"
-        ref="queryForm"
-        size="small"
-        :inline="true"
-        v-show="showSearch"
-        label-width="68px"
-      >
+      <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
         <el-form-item label="用户ID" prop="userId">
-          <el-input
-            v-model="queryParams.userId"
-            clearable
-            @keyup.enter.native="handleQuery"
-          />
+          <el-input v-model="queryParams.userId" clearable @keyup.enter.native="handleQuery" />
         </el-form-item>
         <el-form-item label="订单号" prop="orderNo">
-          <el-input
-            v-model="queryParams.orderNo"
-            clearable
-            @keyup.enter.native="handleQuery"
-          />
+          <el-input v-model="queryParams.orderNo" clearable @keyup.enter.native="handleQuery" />
         </el-form-item>
 
-        <!-- 
+        <!--
 
         <el-form-item label="开盘时间" prop="openTime">
           <el-input
@@ -62,62 +47,29 @@
         </el-form-item> -->
 
         <el-form-item>
-          <el-button
-            type="primary"
-            icon="el-icon-search"
-            size="mini"
-            @click="handleQuery"
-            >搜索</el-button
-          >
-          <el-button icon="el-icon-refresh" size="mini" @click="resetQuery"
-            >重置</el-button
-          >
+          <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
+          <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
         </el-form-item>
       </el-form>
     </SearchFormBox>
     <TableContentBox>
       <el-row :gutter="10" class="mb8">
         <!-- <el-col :span="1.5">
-          <el-button
-            type="warning"
-            plain
-            icon="el-icon-download"
-            size="mini"
-            :disabled="multiple"
-            @click="handleExport"
-            v-hasPermi="['secondContractOrder:order:export']"
-            >导出</el-button
-          >
+          <el-button type="warning" plain icon="el-icon-download" size="mini" @click="handleExport"
+            v-hasPermi="['secondContractOrder:order:export']">导出</el-button>
         </el-col> -->
-        <right-toolbar
-          :showSearch.sync="showSearch"
-          @queryTable="getList"
-        ></right-toolbar>
+        <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
       </el-row>
 
-      <el-table
-        height="calc(100vh - 360px)"
-        border
-        @sort-change="sortTableFun"
-        :default-sort="{ prop: 'date', order: 'descending' }"
-        v-loading="loading"
-        :data="orderList"
-        @selection-change="handleSelectionChange"
-      >
+      <el-table height="calc(100vh - 360px)" border @sort-change="sortTableFun"
+        :default-sort="{ prop: 'date', order: 'descending' }" v-loading="loading" :data="orderList"
+        @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column label="用户ID" align="center" prop="userId" />
-        <el-table-column
-          label="订单号"
-          align="center"
-          prop="orderNo"
-          width="120"
-        >
+        <el-table-column label="订单号" align="center" prop="orderNo" width="120">
           <template slot-scope="scope">
-            <el-link
-              :underline="false"
-              v-clipboard="scope.row.orderNo"
-              v-clipboard:success="clipboardSuccess"
-              >{{ scope.row.orderNo }} <i class="el-icon-copy-document"></i>
+            <el-link :underline="false" v-clipboard="scope.row.orderNo" v-clipboard:success="clipboardSuccess">{{
+              scope.row.orderNo }} <i class="el-icon-copy-document"></i>
             </el-link>
           </template>
         </el-table-column>
@@ -129,54 +81,29 @@
         </el-table-column>
         <el-table-column label="预测方向" align="center" prop="betContent">
           <template slot-scope="scope">
-            <dict-tag
-              :options="dict.type.coin_quickly_direction"
-              :value="scope.row.betContent"
-            />
+            <dict-tag :options="dict.type.coin_quickly_direction" :value="scope.row.betContent" />
           </template>
         </el-table-column>
-        <el-table-column label="订单状态" align="center" prop="status"
-          ><template slot-scope="scope">
-            <dict-tag
-              :options="dict.type.coin_quickly_result"
-              :value="scope.row.status"
-            />
+        <el-table-column label="订单状态" align="center" prop="status"><template slot-scope="scope">
+            <dict-tag :options="dict.type.coin_quickly_result" :value="scope.row.status" />
           </template>
         </el-table-column>
         <el-table-column label="开奖结果" align="center" prop="openResult">
           <template slot-scope="scope">
-            <dict-tag
-              :options="dict.type.coin_quickly_status"
-              :value="scope.row.openResult"
-            />
+            <dict-tag :options="dict.type.coin_quickly_status" :value="scope.row.openResult" />
           </template>
         </el-table-column>
         <el-table-column label="投注金额" align="center" prop="betAmount" />
         <el-table-column label="获奖金额" align="center" prop="rewardAmount" />
-        <el-table-column
-          label="赔偿金额"
-          align="center"
-          prop="compensationAmount"
-        />
+        <el-table-column label="赔偿金额" align="center" prop="compensationAmount" />
         <el-table-column label="开盘价格" align="center" prop="openPrice" />
         <el-table-column label="关盘价格" align="center" prop="closePrice" />
-        <el-table-column
-          label="开盘时间"
-          sortable
-          align="center"
-          prop="openTime"
-          width="150px"
-        >
+        <el-table-column label="开盘时间" sortable align="center" prop="openTime" width="150px">
           <template slot-scope="scope">
             <span>{{ parseTime(scope.row.openTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column
-          label="关盘时间"
-          align="center"
-          prop="closeTime"
-          width="150px"
-        >
+        <el-table-column label="关盘时间" align="center" prop="closeTime" width="150px">
           <template slot-scope="scope">
             <span>{{ parseTime(scope.row.closeTime) }}</span>
           </template>
@@ -188,59 +115,26 @@
         </el-table-column>
         <el-table-column label="订单标记" align="center" prop="sign">
           <template slot-scope="scope">
-            <dict-tag
-              :options="dict.type.coin_quickly_sign"
-              :value="scope.row.sign"
-            />
+            <dict-tag :options="dict.type.coin_quickly_sign" :value="scope.row.sign" />
           </template>
         </el-table-column>
         <el-table-column label="是否人工干预" align="center">
           <template slot-scope="scope">
-            <el-button
-              type="success"
-              size="mini"
-              plain
-              v-if="scope.row.manualIntervention == 0"
-              >是</el-button
-            >
-            <el-button
-              type="info"
-              size="mini"
-              plain
-              v-else-if="scope.row.manualIntervention == 1"
-              >否</el-button
-            >
+            <el-button type="success" size="mini" plain v-if="scope.row.manualIntervention == 0">是</el-button>
+            <el-button type="info" size="mini" plain v-else-if="scope.row.manualIntervention == 1">否</el-button>
           </template>
         </el-table-column>
         <el-table-column label="赔率(%)" align="center" prop="rate" />
-        <el-table-column
-          fixed="right"
-          label="操作"
-          width="150"
-          align="center"
-          class-name="small-padding fixed-width"
-        >
+        <el-table-column fixed="right" label="操作" width="150" align="center" class-name="small-padding fixed-width">
           <template slot-scope="scope">
-            <el-button
-              v-if="scope.row.status == 0"
-              size="medium"
-              plain
-              type="primary"
-              @click="handleUpdate(scope.row)"
-              v-hasPermi="['secondContractOrder:order:edit']"
-              >输赢设置</el-button
-            >
+            <el-button v-if="scope.row.status == 0" size="medium" plain type="primary" @click="handleUpdate(scope.row)"
+              v-hasPermi="['secondContractOrder:order:edit']">输赢设置</el-button>
           </template>
         </el-table-column>
       </el-table>
 
-      <pagination
-        v-show="total > 0"
-        :total="total"
-        :page.sync="queryParams.pageNum"
-        :limit.sync="queryParams.pageSize"
-        @pagination="getList"
-      />
+      <pagination v-show="total > 0" :total="total" :page.sync="queryParams.pageNum" :limit.sync="queryParams.pageSize"
+        @pagination="getList" />
     </TableContentBox>
     <!-- 添加或修改秒合约订单对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
@@ -365,12 +259,36 @@ export default {
           { required: true, message: "赔偿金额不能为空", trigger: "blur" },
         ],
       },
+      shoutime: true,
+      timer:null
     };
   },
   created() {
     this.getList();
   },
+  watch: {
+    $route(to, from) {
+      if (to.path != '/quickly/order') {
+        this.shoutime = false
+        console.log(32322);
+        this.getlisttime()
+      } else {
+        this.shoutime = true
+        this.getlisttime()
+      }
+    },
+  },
+
   methods: {
+    getlisttime() {
+      if (this.shoutime) {
+        this.timer = setInterval(() => {
+          this.getList();
+        }, 3000);
+      }else{
+        clearInterval(this.timer)
+      }
+    },
     /** 复制代码成功 */
     clipboardSuccess() {
       this.$modal.msgSuccess("复制成功");
@@ -400,7 +318,6 @@ export default {
 
     /** 查询秒合约订单列表 */
     getList() {
-      this.loading = true;
       listOrder(this.queryParams).then((response) => {
         this.orderList = response.rows;
         this.total = response.total;
@@ -504,12 +421,12 @@ export default {
           this.getList();
           this.$modal.msgSuccess("删除成功");
         })
-        .catch(() => {});
+        .catch(() => { });
     },
     /** 导出按钮操作 */
     handleExport() {
       this.download(
-        "bussiness/order/export",
+        "/bussiness/secondContractOrder/export",
         {
           ...this.queryParams,
         },
