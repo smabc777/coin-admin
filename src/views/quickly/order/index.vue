@@ -265,6 +265,9 @@ export default {
   },
   created() {
     this.getList();
+    setTimeout(() => {
+      this.getlisttime();
+    }, 10);
   },
   watch: {
     $route(to, from) {
