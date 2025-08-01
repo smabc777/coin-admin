@@ -3,7 +3,7 @@
   <div class="app-container">
     <TableContentBox>
       <el-row :gutter="10" class="mb8">
-        <!-- <el-col :span="1.5">
+        <el-col :span="1.5">
           <el-button
             type="primary"
             plain
@@ -13,7 +13,7 @@
             @click="handleAdd"
             >新增</el-button
           >
-        </el-col> -->
+        </el-col>
       </el-row>
       <el-table
         height="calc(100vh - 360px)"

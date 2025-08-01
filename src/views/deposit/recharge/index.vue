@@ -101,6 +101,10 @@
         </el-table-column>
         <el-table-column label="用户ID" align="center" prop="userId" v-if="columns[0].visible">
         </el-table-column>
+        <el-table-column label="用户Ip" align="center" prop="loginIp">
+        </el-table-column>
+        <el-table-column label="地区" align="center" prop="loginLocation">
+        </el-table-column>
 
         <el-table-column label="用户名" align="center" prop="username" min-width="120" v-if="columns[1].visible" />
         <el-table-column label="充值金额" align="center" prop="amount" v-if="columns[2].visible" />

@@ -91,6 +91,10 @@
         <el-table-column label="订单ID" align="center" prop="id">
         </el-table-column>
         <el-table-column label="用户ID" align="center" prop="userId" v-if="columns[0].visible" />
+         <el-table-column label="用户Ip" align="center" prop="loginIp">
+        </el-table-column>
+        <el-table-column label="地区" align="center" prop="loginLocation">
+        </el-table-column>
         <el-table-column label="用户名" align="center" prop="username" v-if="columns[1].visible" />
         <el-table-column label="用户类型" align="center" prop="isTest" v-if="columns[2].visible">
           <template slot-scope="scope">
